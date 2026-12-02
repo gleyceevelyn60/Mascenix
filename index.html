@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#130d22">
+<meta name="description" content="MASCENIX — seu mundo, seu entretenimento. Descubra produções independentes e conteúdos gratuitos autorizados.">
+<title>MASCENIX — Seu mundo. Seu entretenimento.</title>
+<style>
+:root{--bg:#130d22;--panel:#201633;--panel2:#2b1d42;--pink:#ff4d9b;--purple:#914bff;--blue:#39a9ff;--orange:#ff9b45;--white:#fff;--muted:#c3b9d2}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--white);font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}a{color:inherit;text-decoration:none}
+header{height:72px;padding:0 5%;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:5;background:#130d22ed;border-bottom:1px solid #ffffff18;backdrop-filter:blur(12px)}
+.logo{font-size:1.8rem;font-weight:950;letter-spacing:-1.4px}.logo span{color:var(--pink)}nav{display:flex;gap:25px;color:var(--muted);font-size:.94rem}nav a:hover{color:#fff}.free{font-size:.82rem;border:1px solid #ffffff30;border-radius:99px;padding:9px 14px}
+.hero{min-height:440px;padding:72px 5%;display:flex;align-items:center;background:radial-gradient(ellipse at 82% 25%,#914bff55,transparent 35%),radial-gradient(ellipse at 67% 90%,#ff4d9b3b,transparent 36%),linear-gradient(115deg,#241638,#130d22 70%);position:relative;overflow:hidden}
+.hero:after{content:"▶";position:absolute;right:9%;top:50%;transform:translateY(-50%) rotate(-8deg);font-size:clamp(8rem,22vw,17rem);font-weight:1000;color:#ffffff0a;text-shadow:0 0 70px #ff4d9b22}
+.hero-content{max-width:690px;position:relative;z-index:1}.eyebrow{color:#70d7ff;text-transform:uppercase;font-size:.76rem;font-weight:850;letter-spacing:2px}.hero h1{font-size:clamp(2.7rem,6vw,5rem);line-height:.98;letter-spacing:-3px;margin:18px 0}.gradient{background:linear-gradient(90deg,var(--pink),var(--orange));background-clip:text;color:transparent}.hero p{color:var(--muted);font-size:1.05rem;line-height:1.7;max-width:560px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}.btn{display:inline-block;border:0;border-radius:12px;padding:13px 20px;font-weight:850;background:linear-gradient(100deg,var(--pink),var(--orange));color:#1c1027;cursor:pointer}.btn.secondary{background:#ffffff12;color:#fff;border:1px solid #ffffff30}
+main{padding:28px 5% 70px}.notice{padding:15px 17px;border:1px solid #39a9ff55;background:#39a9ff12;border-radius:14px;color:#e2f5ff;font-size:.9rem;line-height:1.55;margin:0 0 35px}
+.heading{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:30px 0 18px}.heading h2{font-size:1.5rem;margin:0}.heading p{margin:5px 0 0;color:var(--muted);font-size:.9rem}.search{background:var(--panel);border:1px solid #ffffff25;border-radius:12px;padding:12px 15px;color:#fff;min-width:min(300px,85vw);outline:none}.search:focus{border-color:var(--pink)}
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin:18px 0 22px}.filter{border:1px solid #ffffff25;background:#ffffff0c;color:#e8e0f1;padding:8px 14px;border-radius:99px;cursor:pointer}.filter.active,.filter:hover{background:#ff4d9b25;border-color:var(--pink);color:white}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px}.card{background:var(--panel);border:1px solid #ffffff12;border-radius:16px;overflow:hidden;cursor:pointer;transition:.2s}.card:hover{transform:translateY(-4px);border-color:#ff4d9b80}.poster{aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;text-align:center;padding:15px;font-size:1.08rem;font-weight:950;letter-spacing:.5px;background:linear-gradient(135deg,#51258c,#d43d86)}.p2{background:linear-gradient(135deg,#145b76,#3cbbab)}.p3{background:linear-gradient(135deg,#9b4a20,#e6a13e)}.p4{background:linear-gradient(135deg,#293e85,#7656bd)}.p5{background:linear-gradient(135deg,#9b3157,#ef8a9d)}.p6{background:linear-gradient(135deg,#174d39,#8bbf58)}.info{padding:13px}.info h3{font-size:.98rem;margin:0 0 6px}.meta{font-size:.8rem;color:var(--muted)}.tag{display:inline-block;margin-top:9px;padding:4px 8px;border-radius:6px;background:#ffffff12;color:#e8dff5;font-size:.72rem}
+.empty{display:none;color:var(--muted);padding:28px 0}.about{margin-top:55px;padding:27px;border-radius:18px;background:linear-gradient(120deg,#2b1b45,#201633);border:1px solid #ffffff16}.about p{color:var(--muted);line-height:1.7;max-width:900px}.contact{color:#8edfff}
+footer{border-top:1px solid #ffffff18;padding:25px 5%;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;color:var(--muted);font-size:.82rem}
+.modal{position:fixed;inset:0;background:#080610e8;display:none;align-items:center;justify-content:center;padding:20px;z-index:10}.modal.show{display:flex}.modal-box{max-width:480px;width:100%;background:var(--panel2);padding:25px;border-radius:18px;border:1px solid #ffffff25}.modal-box p{color:var(--muted);line-height:1.65}.close{float:right;background:#ffffff18;border:0;color:white;border-radius:8px;padding:7px 10px;cursor:pointer}
+@media(max-width:900px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}nav{gap:14px}}
+@media(max-width:650px){header{height:62px;padding:0 4%}.logo{font-size:1.55rem}nav{display:none}.hero{min-height:370px;padding:55px 5%}.hero h1{letter-spacing:-1.8px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.heading{align-items:start;flex-direction:column}main{padding-left:4%;padding-right:4%}.poster{font-size:.92rem}.info{padding:11px}}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="#" aria-label="MASCENIX início">MASCENI<span>X</span></a>
+  <nav><a href="#catalogo">Explorar</a><a href="#sobre">Sobre</a><a href="#contato">Contato</a></nav>
+  <span class="free">100% gratuito</span>
+</header>
+<section class="hero">
+  <div class="hero-content">
+    <div class="eyebrow">Seu próximo play começa aqui</div>
+    <h1>Seu mundo.<br><span class="gradient">Seu entretenimento.</span></h1>
+    <p>Descubra filmes, séries, novelas, curtas e documentários em um só lugar. A MASCENIX nasce para aproximar você de novas histórias, com acesso gratuito a conteúdos disponibilizados legalmente.</p>
+    <div class="actions"><a class="btn" href="#catalogo">Explorar catálogo</a><a class="btn secondary" href="#sobre">Conheça a MASCENIX</a></div>
+  </div>
+</section>
+<main>
+  <div class="notice"><strong>Prévia da plataforma:</strong> este site está em desenvolvimento. Os títulos e capas abaixo são apenas exemplos visuais, não são obras disponíveis para assistir. Só serão adicionados vídeos e materiais com autorização, licença adequada ou domínio público verificado.</div>
+  <section id="catalogo">
+    <div class="heading"><div><h2>Explore o catálogo</h2><p>Encontre sua próxima história favorita.</p></div><input id="search" class="search" type="search" placeholder="Buscar título ou categoria..." aria-label="Buscar no catálogo"></div>
+    <div class="filters" id="filters">
+      <button class="filter active" data-filter="Todos">Todos</button><button class="filter" data-filter="Filme">Filmes</button><button class="filter" data-filter="Série">Séries</button><button class="filter" data-filter="Novela">Novelas</button><button class="filter" data-filter="Documentário">Documentários</button><button class="filter" data-filter="Curta">Curtas</button>
+    </div>
+    <div class="grid" id="grid">
+      <article class="card" data-type="Filme" data-search="aventura filme exemplo"><div class="poster">UMA NOVA<br>AVENTURA</div><div class="info"><h3>Filme demonstrativo</h3><div class="meta">Filme · Aventura</div><span class="tag">Exemplo de catálogo</span></div></article>
+      <article class="card" data-type="Série" data-search="histórias série drama exemplo"><div class="poster p2">HISTÓRIAS<br>EM SÉRIE</div><div class="info"><h3>Série demonstrativa</h3><div class="meta">Série · Drama</div><span class="tag">Exemplo de catálogo</span></div></article>
+      <article class="card" data-type="Documentário" data-search="planeta natureza documentário exemplo"><div class="poster p3">PLANETA<br>VIVO</div><div class="info"><h3>Documentário demonstrativo</h3><div class="meta">Documentário · Natureza</div><span class="tag">Exemplo de catálogo</span></div></article>
+      <article class="card" data-type="Curta" data-search="pequenos encontros curta exemplo"><div class="poster p4">PEQUENOS<br>ENCONTROS</div><div class="info"><h3>Curta demonstrativo</h3><div class="meta">Curta · Cotidiano</div><span class="tag">Exemplo de catálogo</span></div></article>
+      <article class="card" data-type="Filme" data-search="risos comédia filme exemplo"><div class="poster p5">RISOS<br>À VISTA</div><div class="info"><h3>Comédia demonstrativa</h3><div class="meta">Filme · Comédia</div><span class="tag">Exemplo de catálogo</span></div></article>
+      <article class="card" data-type="Novela" data-search="novela caminhos exemplo"><div class="poster p6">CAMINHOS<br>CRUZADOS</div><div class="info"><h3>Novela demonstrativa</h3><div class="meta">Novela · Romance</div><span class="tag">Exemplo de catálogo</span></div></article>
+    </div>
+    <p class="empty" id="empty">Nenhum item encontrado. Tente outra busca.</p>
+  </section>
+  <section class="about" id="sobre">
+    <h2>Conheça a MASCENIX</h2>
+    <p>A MASCENIX é uma proposta independente de entretenimento gratuito. Queremos reunir produções de realizadores, criadores e distribuidores que autorizem a exibição de suas obras. A gratuidade para o público não elimina a necessidade de respeitar os direitos autorais.</p>
+    <p id="contato"><strong>É realizador ou distribuidor?</strong> Em breve, este espaço terá um canal de contato para conversar sobre autorização, prazo, território e condições de exibição.</p>
+  </section>
+</main>
+<footer><span>© <span id="year"></span> MASCENIX. Todos os direitos reservados.</span><span>Entretenimento gratuito com respeito aos criadores.</span></footer>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="modal-box"><button class="close" id="close">Fechar</button><h2 id="modal-title">Conteúdo demonstrativo</h2><p>Este item é apenas um exemplo visual e ainda não está disponível para reprodução. A MASCENIX só publicará conteúdos com direitos de exibição devidamente autorizados.</p></div></div>
+<script>
+const search=document.getElementById('search'),cards=[...document.querySelectorAll('.card')],filters=[...document.querySelectorAll('.filter')];let active='Todos';
+function update(){const q=search.value.toLowerCase().trim();let n=0;cards.forEach(c=>{const ok=(active==='Todos'||c.dataset.type===active)&&(c.dataset.search+' '+c.innerText).toLowerCase().includes(q);c.style.display=ok?'':'none';if(ok)n++});document.getElementById('empty').style.display=n?'none':'block'}
+search.addEventListener('input',update);filters.forEach(b=>b.addEventListener('click',()=>{active=b.dataset.filter;filters.forEach(x=>x.classList.toggle('active',x===b));update()}));
+cards.forEach(c=>c.addEventListener('click',()=>document.getElementById('modal').classList.add('show')));document.getElementById('close').addEventListener('click',()=>document.getElementById('modal').classList.remove('show'));document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')e.currentTarget.classList.remove('show')});document.getElementById('year').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+MASCENIX — primeira versão do site
+
+Abra index.html no navegador para testar localmente.
+
+O catálogo contém somente cartões demonstrativos. Antes de publicar obras reais, obtenha autorização/licença e confira o escopo (plataformas, território, prazo, monetização, materiais promocionais e legendas/dublagem). Não copie vídeos, capas, logos ou trailers sem permissão.
+
+Este pacote é um site estático. Pode ser hospedado em Cloudflare Pages ou GitHub Pages. O nome MASCENIX ainda precisa de busca jurídica de disponibilidade de marca, domínio e nomes nas lojas de aplicativos.
